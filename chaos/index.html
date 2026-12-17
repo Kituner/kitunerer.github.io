@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chaos Particles for URP | Kituner</title>
-<meta name="description" content="Kituner の Unity 6 向けエフェクト集 Chaos Particles for URP。使用例、導入方法、製品サポート。">
+<meta name="description" content="Kituner の Unity 6 向けエフェクト集 Chaos Particles for URP。14種類のカオス軌道と、6カテゴリに分かれた36個のプリセット。">
 <link rel="stylesheet" href="../base.css">
 <script defer src="../site.js"></script>
 </head>
@@ -21,45 +21,64 @@
 <div class="langs"><button lang="ja" aria-label="日本語">JA</button> / <button lang="en" aria-label="English">EN</button></div>
 </header>
 <main>
+
 <section class="cover" data-enter>
 <div class="lead">
 <div><h1>Chaos Particles</h1>
-<p><span data-en="Demo and installation guide for URP version 1.1.0.">URP 版 1.1.0 のデモ映像と導入ガイド。</span></p></div>
-<a class="action" href="#demo"><span data-en="Play demo (30s)">デモを再生（30秒）</span> <span aria-hidden="true">↓</span></a>
+<p>Unity 6 / URP &nbsp; 2.0.0-rc11</p>
+<p data-en="14 chaotic attractors and 36 presets across six collections.">14種類のカオス軌道と、6カテゴリに分かれた36個のプリセット。</p></div>
+<a class="action" href="#demo"><span data-en="Showcase (1:15)">紹介動画（1分15秒）</span> ↓</a>
 </div>
 <div class="stage">
-<a href="crystal.webp" id="full"><img id="scene" src="crystal.webp" alt="Crystal"></a>
-<div class="options" aria-label="Scenes">
-<button data-image="reactor.webp" aria-pressed="false">Reactor</button><button data-image="crystal.webp" aria-pressed="true">Crystal</button><button data-image="title.webp" aria-pressed="false">Title</button>
-</div></div>
+<div class="options" aria-label="Preset collections">
+<button data-image="magic.webp" data-en="Magic" aria-pressed="true">魔法</button>
+<button data-image="space.webp" data-en="Space" aria-pressed="false">宇宙</button>
+<button data-image="sci-fi.webp" data-en="Sci-Fi" aria-pressed="false">SF</button>
+<button data-image="nature.webp" data-en="Nature" aria-pressed="false">自然</button>
+<button data-image="impact.webp" data-en="Impact" aria-pressed="false">演出</button>
+<button data-image="abstract.webp" data-en="Abstract" aria-pressed="false">抽象芸術</button>
+<button data-image="inuse.webp" data-en="In use" aria-pressed="false">使用例</button>
+</div>
+<a href="magic.webp" id="full"><img id="scene" src="magic.webp" alt="Magic"></a>
+</div>
 </section>
-
 <section id="demo">
-<div class="heading"><h2><span data-en="Showcase">デモ映像</span></h2><p><span data-en="30 seconds, silent">30秒・音声なし</span></p></div>
-<video controls playsinline preload="none" poster="collection.webp" src="showcase.mp4"></video>
+<div class="heading"><h2 data-en="Showcase">紹介動画</h2>
+<p data-en="Includes music and flashing lightning effects.">音楽が流れます。一部に稲妻の点滅があります。</p></div>
+<video controls playsinline preload="none" poster="coverwide.webp" src="showcase-rc11.mp4"></video>
+<div class="chapters">
+<button data-time="3">0:03 <span data-en="Magic">魔法</span></button>
+<button data-time="12">0:12 <span data-en="Space">宇宙</span></button>
+<button data-time="21">0:21 <span data-en="Sci-Fi">SF</span></button>
+<button data-time="30">0:30 <span data-en="Nature">自然</span></button>
+<button data-time="39">0:39 <span data-en="Impact">演出</span></button>
+<button data-time="49">0:49 <span data-en="Abstract">抽象芸術</span></button>
+<button data-time="60">1:00 <span data-en="In use">使用例</span></button>
+</div>
+<p data-en="The soundtrack is not included. Backgrounds and scenery belong to the example scenes.">動画のBGMは商品に含まれません。背景や装飾は使用例の各シーンでの演出です。</p>
 </section>
 <section class="pair">
-<div><h2><span data-en="Motion and colour">軌道と色の調整</span></h2>
-<p><span data-en="Drop a prefab into your scene to adjust hue, brightness and particle count. In the demo, switch effects with the arrow keys, drag to orbit and scroll to zoom.">プレハブをシーンに置くと、色や明るさ、粒子の数を調整できます。デモでは左右キーで7種類の軌道を切り替え、ドラッグで回転、スクロールで拡大・縮小できます。</span></p>
-<p><span data-en="Select Standard or High for trails. Open the scenes in Examples and press Play to see Reactor, Crystal and Title.">軌跡を表示するには Standard または High を選びます。冒頭の使用例は Examples フォルダの各シーンで再生できます。</span></p>
-<a href="collection.webp"><span data-en="See all seven effects">7種類の一覧を開く</span> ↗</a></div>
-<a href="controls.webp"><img src="controls.webp" alt="Chaos Showcase"></a>
+<div><h2 data-en="Customise a preset">プリセットの調整</h2>
+<p data-en="Select a thumbnail in the bilingual Inspector. Adjust colour, particle shape, trails, ribbons and lightning across up to three layers.">日英対応の Inspector でサムネイルを選び、色、粒子の形、残像、光の帯、稲妻を調整できます。最大3層まで重ねられます。</p>
+<p data-en="Blend two attractors or generate variations from a seed. Save your settings as a new preset.">2つの軌道を混ぜたり、シードから新しい設定を生成したりできます。調整した設定は「新規保存」で別のプリセットに保存できます。</p>
+<p data-en="Use TriggerBurst() to scatter and regroup particles, or LoadPreset() to change presets from C#.">C# から TriggerBurst() で爆発と再集合を、LoadPreset() でプリセットの切り替えを制御できます。</p></div>
+<a href="inuse.webp"><img loading="lazy" src="inuse.webp" alt="Reactor, Crystal, Title Screen"></a>
 </section>
 <div id="start" class="pair block">
 <div><h2 data-en="Quick start">導入方法</h2>
 <ol>
-<li data-en="Back up your Universal 3D project. Choose Assets → Import Package → Custom Package and import the entire .unitypackage.">Universal 3D プロジェクトをバックアップし、Assets → Import Package → Custom Package から .unitypackage を全項目インポートします。</li>
-<li data-en="Open Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity and press Play.">Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity を開き、Play で動作を確認します。</li>
-<li data-en="Stop playback. Drag Prefabs/Chaos_Lorenz into your own scene and press Play.">再生を停止して自分のシーンに戻り、Prefabs/Chaos_Lorenz を Hierarchy にドラッグして再生します。</li>
+<li data-en="Back up your URP project. Import the included .unitypackage via Assets → Import Package → Custom Package.">URP プロジェクトをバックアップし、Assets → Import Package → Custom Package から同梱の .unitypackage をインポートします。</li>
+<li data-en="Open Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity and press Play. Focus the Game view and use the arrow keys to switch effects.">Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity を開き、Play を押します。Game ビューをクリックし、左右キーで14種類の軌道を切り替えます。</li>
+<li data-en="Exit Play mode. Drag a prefab from Prefabs into your scene. In the Inspector, open Presets &amp; generation → Included presets and click a thumbnail.">再生を止めて自分のシーンに戻り、Prefabs からプレハブを配置します。Inspector の「プリセットと生成」→「収録プリセット」で画像を選びます。</li>
 </ol></div>
 <div><h2 data-en="Tested environment">動作確認環境</h2>
 <p>Unity 6000.7.0f1 / URP 17.7.0<br>Windows x64 / Direct3D 11 / 12</p>
-<p data-en="Requires compute shaders and Shader Model 4.5. Built-in and HDRP are unsupported.">Compute Shader と Shader Model 4.5 対応の GPU が必要です。Built-in と HDRP は対象外です。</p>
+<p data-en="Requires compute shaders, Shader Model 4.5 and the standard Audio module. No VFX Graph required.">Compute Shader、Shader Model 4.5、標準 Audio モジュールが必要です。VFX Graph は不要です。</p>
+<p data-en="Built-in, HDRP, VRChat, mobile, Web and XR are outside the tested scope.">Built-in、HDRP、VRChat、モバイル、Web、XR は動作保証の対象外です。</p>
 <a class="support" href="#help" data-en="FAQ">よくある質問</a></div>
 </div>
-
 <section id="help" class="pair">
-<div><h2><span data-en="FAQ">よくある質問</span></h2><p>Chaos Particles for URP 1.1.0</p><a href="../#contact" data-en="Contact support">お問い合わせ</a></div>
+<div><h2><span data-en="FAQ">よくある質問</span></h2><p>Chaos Particles for URP 2.0.0-rc11</p><a href="../#contact" data-en="Contact support">お問い合わせ</a></div>
 <div id="faq"></div>
 </section>
 </main>

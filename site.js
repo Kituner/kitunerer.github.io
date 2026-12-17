@@ -1,15 +1,41 @@
-const answers={
-ja:[
-['対応する Unity の環境は？','Windows x64、Unity 6000.7.0f1、URP 17.7.0 で動作確認しています。Direct3D 11 または 12 と、Compute Shader および Shader Model 4.5 対応の GPU が必要です。Built-in と HDRP はサポート対象外です。'],
-['パッケージを導入するには？','プロジェクトをバックアップし、Universal 3D プロジェクトで Assets → Import Package → Custom Package から同梱の .unitypackage を選び、全項目をインポートしてください。'],
-['デモでパーティクルが表示されません','Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity を開き、Play を押してください。粒子は再生時に生成されます。Game ビューをクリックすると左右の矢印キーでエフェクトを切り替えられます。'],
-['不具合の報告には何を書けばいいですか？','製品名とバージョン、Unity と URP のバージョン、OS、GPU、問題を再現する手順をお知らせください。Console のエラーや画面の画像があれば、個人情報を隠して添付してください。']],
-en:[
-['Which Unity configurations are supported?','Tested on Windows x64 with Unity 6000.7.0f1 and URP 17.7.0. You need Direct3D 11 or 12 and a GPU that supports compute shaders and Shader Model 4.5. Built-in and HDRP are unsupported.'],
-['How do I install the package?','Back up your project. In a Universal 3D project, choose Assets → Import Package → Custom Package, select the included .unitypackage and import all items.'],
-['Why are the demo particles invisible?','Open Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity and press Play. Particles appear at runtime. Click the Game view and use the left and right arrow keys to switch effects.'],
-['What should I include in a bug report?','Include the product name and version, Unity and URP versions, OS, GPU and steps to reproduce the issue. If possible, attach Console errors or screenshots with personal information removed.']]}
-
+const answers = {
+  "ja": [
+    [
+      "何が収録されていますか？",
+      "14種類のプレハブ、36個のプリセット、デモ、使用例3シーン、シェーダー、C# ソース、プレビュー、日英の説明書、画像付きカタログ、利用条件を収録しています。"
+    ],
+    [
+      "Unity を開かずにプリセットを確認できますか？",
+      "同梱の PresetGallery.html をブラウザで開くと、オフラインでも日英の一覧を確認できます。"
+    ],
+    [
+      "演出プリセットで爆発が起きません",
+      "演出カテゴリのプリセットを選び、プレビューの「爆発」を押してください。再生中は C# から TriggerBurst() を呼び出します。デモでは B キーで試せます。"
+    ],
+    [
+      "粒子の周囲が光りません",
+      "HDR とポストプロセスを有効にして、Bloom を設定してください。Bloom はプレビューではなくシーンで確認します。"
+    ]
+  ],
+  "en": [
+    [
+      "What is included?",
+      "14 prefabs, 36 presets, a demo, three example scenes, shaders, C# source, a preview tool, Japanese and English guides, an illustrated catalogue and licence terms."
+    ],
+    [
+      "Can I browse presets without Unity?",
+      "Open the included PresetGallery.html in a browser to view the bilingual catalogue offline."
+    ],
+    [
+      "How do I trigger an Impact effect?",
+      "Choose an Impact preset and click Burst in the preview. Call TriggerBurst() during play, or press B in the demo."
+    ],
+    [
+      "Why is the glow missing?",
+      "Enable HDR and post-processing, configure Bloom and check it in the scene. Bloom is not shown in the Inspector preview."
+    ]
+  ]
+}
 const faq = document.querySelector('#faq')
 const langButtons = document.querySelectorAll('.langs button')
 const current = new URL(location.href)
@@ -50,4 +76,11 @@ choices.forEach(b => b.onclick = () => {
   scene.alt = b.textContent
 })
 const video = document.querySelector('video')
-if (video) document.querySelector('.action').onclick = () => video.play().catch(() => {})
+if (video) {
+  document.querySelectorAll('[data-time]').forEach(button => {
+    button.onclick = () => {
+      video.currentTime = Number(button.dataset.time)
+      video.play().catch(() => video.focus())
+    }
+  })
+}
