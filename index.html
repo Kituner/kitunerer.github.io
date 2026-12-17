@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kituner | 製品サポート</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b14;color:#f6f7ff;font:16px/1.75 Arial,"Yu Gothic",sans-serif}header,footer{border-bottom:1px solid #232837}main,nav,footer div{width:min(1100px,89%);margin:auto}nav,footer div,.brand,.switch,.mail,summary{display:flex;align-items:center}nav,footer div,summary{justify-content:space-between}nav{height:80px}.brand{gap:11px;font:bold 24px Arial;letter-spacing:-1px}.switch{gap:4px;background:#141927;border-radius:10px;padding:4px}button{color:#abb4ce;font:bold 13px Arial;background:none;border:0;padding:8px 14px;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#32394f;color:white}
+section{position:relative;padding:88px 0 92px;isolation:isolate}canvas{position:absolute;width:61%;height:auto;right:-5%;top:50%;transform:translateY(-50%);z-index:-1}small{color:#91dcff;font:bold 12px monospace;letter-spacing:2px}small:before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.055em;line-height:1.18;margin:17px 0}p{color:#b5bed4;margin:0;overflow-wrap:anywhere}section p{max-width:47%}.mail{margin-top:30px;width:fit-content;gap:12px;background:#a6e6ff;color:#091425;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:10px}.mail:hover{background:white}article{border-top:1px solid #293042;padding:42px 0 68px;display:grid;grid-template-columns:34% 1fr}h2{margin:0 0 6px;font-size:28px;letter-spacing:-.03em}article>div>p,footer{font-size:14px}details{border-bottom:1px solid #293042}summary{cursor:pointer;padding:20px 0;font-weight:bold;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:24px Arial;color:#91dcff}details[open] summary:after{content:"−"}summary:hover{color:#91dcff}details p{padding:0 20px 22px 0;font-size:15px}footer{border-top:1px solid #232837;color:#98a4bf;padding:24px 0}footer a{color:inherit}
+@media(max-width:760px){nav{height:68px}section{padding:32px 0 40px;display:flex;flex-direction:column}canvas{position:static;transform:none;width:min(100%,390px);margin:-10px auto 4px;order:-1}section p{max-width:none}article{display:block;padding:30px 0}article>div:first-child{margin-bottom:10px}.mail{margin-top:20px}footer div{flex-wrap:wrap;gap:10px}}
+</style>
+<header><nav><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#a6e6ff" d="M1 3L17 14H23L39 3L34 26L20 38L6 26Z"/><path fill="#080b14" d="M6 10L18 19L20 33L22 19L34 10L30 22L23 26L20 35L17 26L10 22Z"/></svg>Kituner</div><div class="switch"><button lang="ja" onclick="show('ja')">日本語</button><button lang="en" onclick="show('en')">EN</button></div></nav></header>
+<main>
+<section>
+<small> KITUNER SUPPORT</small>
+<h1>製品サポート</h1>
+<p>購入前のご質問や、導入・不具合に関するご相談をメールで受け付けています。</p>
+<a class="mail" href="mailto:kitunerer@gmail.com"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>kitunerer@gmail.com</a>
+<canvas width="1400" height="940" aria-hidden="true"></canvas>
+</section>
+<article><div><h2>よくある質問</h2><p>Chaos Particles for URP · 1.1.0</p></div><div id="faq"></div></article>
+</main>
+<footer><div>© Kituner<a href="mailto:kitunerer@gmail.com">kitunerer@gmail.com</a></div></footer>
+<script>
+const answers={
+ja:[
+['対応する Unity の環境は？','Windows x64、Unity 6000.7.0f1、URP 17.7.0 で動作確認しています。Direct3D 11 または 12 と、Compute Shader および Shader Model 4.5 対応の GPU が必要です。Built-in と HDRP はサポート対象外です。'],
+['パッケージを導入するには？','プロジェクトをバックアップし、Universal 3D プロジェクトで Assets → Import Package → Custom Package から同梱の .unitypackage を選び、全項目をインポートしてください。'],
+['デモでパーティクルが表示されません','Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity を開き、Play を押してください。粒子は再生時に生成されます。Game ビューをクリックすると左右の矢印キーでエフェクトを切り替えられます。'],
+['不具合の報告には何を書けばいいですか？','製品名とバージョン、Unity と URP のバージョン、OS、GPU、問題を再現する手順をお知らせください。Console のエラーや画面の画像があれば、個人情報を隠して添付してください。']],
+en:[
+['Which Unity configurations are supported?','Tested on Windows x64 with Unity 6000.7.0f1 and URP 17.7.0. You need Direct3D 11 or 12 and a GPU that supports compute shaders and Shader Model 4.5. Built-in and HDRP are unsupported.'],
+['How do I install the package?','Back up your project. In a Universal 3D project, choose Assets → Import Package → Custom Package, select the included .unitypackage and import all items.'],
+['Why are the demo particles invisible?','Open Assets/ChaosParticlesURP/Demo/Chaos Showcase.unity and press Play. Particles appear at runtime. Click the Game view and use the left and right arrow keys to switch effects.'],
+['What should I include in a bug report?','Include the product name and version, Unity and URP versions, OS, GPU and steps to reproduce the issue. If possible, attach Console errors or screenshots with personal information removed.']]}
+const intro=document.querySelector('section p'),original=intro.textContent
+function show(lang){
+ const en=lang==='en'
+ document.documentElement.lang=lang
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang))
+ document.title='Kituner | '+(document.querySelector('h1').textContent=en?'Product support':'製品サポート')
+ intro.textContent=en?'Email us with questions before you buy, installation help or bug reports.':original
+ document.querySelector('h2').textContent=en?'Frequently asked questions':'よくある質問'
+ document.querySelector('#faq').innerHTML=answers[lang].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
+}
+show(navigator.language.startsWith('ja')?'ja':'en')
+const c=document.querySelector('canvas').getContext('2d')
+c.globalCompositeOperation='lighter'
+let seed=124
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+for(let i=0;i<96000;i++){
+ const t=rand()*Math.PI*2,u=rand()*6.283,r=90*(1+0.42*Math.sin(5*t))*(rand()<.09?rand()*2.1:1+rand()*.07)
+ const x=700+469*Math.sin(t)+r*Math.cos(u),y=470+206*Math.sin(2*t)-120*Math.sin(t)+r*Math.sin(u+2*t)
+ const s=rand()**5*4+1
+ c.fillStyle='hsla('+(181+x*.072)+',95%,61%,'+(.09+rand()*.43)+')'
+ c.fillRect(x,y,s,s)
+}
+</script>
+</html>
