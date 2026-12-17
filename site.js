@@ -15,8 +15,8 @@ const langButtons = document.querySelectorAll('.langs button')
 const current = new URL(location.href)
 function show(lang) {
   document.documentElement.lang = lang
+  if (!faq) document.title = lang === 'ja' ? 'Kituner | 製品一覧とサポート' : 'Kituner | Products and support'
   if (faq) {
-    document.title = lang === 'ja' ? 'Kituner | Unity 製品サポート' : 'Kituner | Unity product support'
     const open = Array.from(faq.children, item => item.open)
     faq.innerHTML = answers[lang].map(([q,a], i) =>
       '<details' + (open[i] ? ' open' : '') + '><summary>' + q + '</summary><p>' + a + '</p></details>'

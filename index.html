@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kituner | Unity 製品サポート</title>
-<meta name="description" content="Kituner の Unity 6 向けエフェクト集 Chaos Particles for URP。使用例、導入方法、製品サポート。">
+<title>Kituner | 製品一覧とサポート</title>
+<meta name="description" content="Kituner の Unity 向け製品一覧とお問い合わせ窓口。各製品の紹介、導入手順、よくある質問はこちらから。">
 <link rel="stylesheet" href="./base.css">
 <script defer src="./site.js"></script>
 </head>
@@ -12,33 +12,34 @@
 <header>
 <a class="brand" href="./"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 3L17 14H23L39 3L34 26L20 38L6 26Z"/><path fill="var(--paper)" d="M6 10L18 19L20 33L22 19L34 10L30 22L23 26L20 35L17 26L10 22Z"/></svg>Kituner</a>
 <nav>
-<a href="chaos/">Chaos Particles</a>
-<a href="#help"><span data-en="FAQ">よくある質問</span></a>
-<a href="#contact"><span data-en="Contact">お問い合わせ</span></a>
+<a href="#products" data-en="Products">製品一覧</a>
+<a href="#contact" data-en="Support">サポート</a>
 </nav>
 <div class="langs"><button lang="ja" aria-label="日本語">JA</button> / <button lang="en" aria-label="English">EN</button></div>
 </header>
-<main>
-<section class="cover" data-enter>
-<div class="lead">
-<div><h1>Chaos Particles</h1>
-<p><span data-en="Seven particle effects for Unity 6 and URP.">Unity 6 の URP で使える、7種類の光の軌道。</span></p></div>
-<a class="action" href="chaos/"><span data-en="Explore the effects">製品ページへ</span> <span aria-hidden="true">↗</span></a>
+<main class="catalog">
+<section id="products">
+<h1 data-en="Kituner products">Kituner の製品一覧</h1>
+<ul>
+<li><a class="product" href="chaos/">
+<img src="chaos/reactor.webp" alt="">
+<div>
+<p>Unity 6 / URP</p>
+<h2>Chaos Particles</h2>
+<p data-en="Seven particle effects that trace glowing paths, from butterfly wings to spirals.">蝶の羽やらせんのような光の軌道を描く、7種類のパーティクルエフェクト。</p>
+<strong><span data-en="View product">製品の詳細を見る</span> <span aria-hidden="true">→</span></strong>
 </div>
-<div class="stage">
-<a href="chaos/reactor.webp" id="full"><img id="scene" src="chaos/reactor.webp" alt="Reactor"></a>
-<div class="options" aria-label="Scenes">
-<button data-image="chaos/reactor.webp" aria-pressed="true">Reactor</button><button data-image="chaos/crystal.webp" aria-pressed="false">Crystal</button><button data-image="chaos/title.webp" aria-pressed="false">Title</button>
-</div></div>
+</a></li>
+</ul>
 </section>
-
 <section id="contact" class="pair">
-<h2><span data-en="Contact">お問い合わせ</span></h2>
-<div><p><span data-en="Email Kituner with questions before purchase, installation issues or bug reports.">購入前のご質問や、導入・不具合のご相談はメールでお送りください。</span></p><a class="mail" href="mailto:kitunerer@gmail.com">kitunerer@gmail.com</a></div>
-</section>
-<section id="help" class="pair">
-<div><h2><span data-en="FAQ">よくある質問</span></h2><p>Chaos Particles for URP 1.1.0</p></div>
-<div id="faq"></div>
+<div><h2 data-en="Support">サポート</h2>
+<a id="help" href="chaos/#help" data-en="Chaos Particles FAQ">Chaos Particles のよくある質問</a></div>
+<div>
+<p data-en="Email Kituner with questions before purchase, installation issues or bug reports.">購入前のご質問や、導入・不具合のご相談はメールで受け付けています。</p>
+<p data-en="For technical issues, include the product name, version, Unity version and steps to reproduce the issue.">不具合のご相談には、製品名とバージョン、Unity のバージョン、問題が起きたときの操作をお書き添えください。</p>
+<a class="mail" href="mailto:kitunerer@gmail.com">kitunerer@gmail.com</a>
+</div>
 </section>
 </main>
 <footer><a href="./">© Kituner</a><a class="mail" href="mailto:kitunerer@gmail.com">kitunerer@gmail.com</a></footer>
